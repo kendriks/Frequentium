@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Header from '../components/Header';
+import Footer from '../components/Footer';
 import PlayerTable from '../components/PlayerTable';
 import AddPlayerModal from '../components/modals/AddPlayerModal';
 import UploadJsonModal from '../components/modals/UploadJsonModal';
@@ -130,10 +131,10 @@ const Dashboard: React.FC = () => {
         .slice(indexOfFirstPlayer, indexOfLastPlayer);
 
     return (
-        <div className="bg-gray-900 text-white min-h-screen">
+        <div className="bg-gray-900 text-white min-h-screen flex flex-col">
             <Toaster position="top-right" />
             <Header />
-            <div className="p-6 text-center">
+            <div className="p-6 text-center flex-grow">
                 <h1 className="text-4xl mb-4">Frequências Meu Racha</h1>
                 <h2 className="text-lg text-gray-400 mt-2 mb-6">Os jogadores que participaram do racha</h2>
 
@@ -208,6 +209,8 @@ const Dashboard: React.FC = () => {
                     }
                 }}
             />
+            
+            <Footer />
         </div>
     );
 };

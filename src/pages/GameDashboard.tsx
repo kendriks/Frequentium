@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { findAllGames, createGame, updateGame, deleteGame } from '../services/api/gameService';
 import { findFrequenciesByGameId } from '../services/api/frequencyService';
 import GameTable from '../components/GameTable';
+import Footer from '../components/Footer';
 import AddGameModal from '../components/modals/AddGameModal';
 import AddFrequencyModal from '../components/modals/AddFrequencyModal';
 import DeleteModal from '../components/modals/DeleteModal';
@@ -118,10 +119,10 @@ const GameDashboard: React.FC = () => {
     const currentGames = games.slice(indexOfFirstGame, indexOfLastGame);
 
     return (
-        <div className="bg-gray-900 text-white min-h-screen">
+        <div className="bg-gray-900 text-white min-h-screen flex flex-col">
             <Toaster position="top-right" />
             <Header />
-            <div className="p-6 text-center">
+            <div className="p-6 text-center flex-grow">
                 <div className="flex items-center justify-between mb-6">
                     <Link
                         to="/"
@@ -195,6 +196,8 @@ const GameDashboard: React.FC = () => {
                 itemName={gameToDelete ? new Date(gameToDelete.data).toLocaleDateString('pt-BR') : ''}
                 itemType="jogo"
             />
+            
+            <Footer />
         </div>
     );
 };
